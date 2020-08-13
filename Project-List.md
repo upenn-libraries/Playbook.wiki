@@ -3,14 +3,14 @@ Franklin universe
 * Technical contact: Michael Gibney
 * Stakeholder contact: Discovery team
 * Status: in production with active development
-* Components: discovery_app, deploy-discovery, library-solr-schema, solrplugins, blacklight_ris, summon-proxy
+* Components: discovery_app, deploy-discovery, library-solr-schema, solrplugins, blacklight_ris, summon-proxy, passenger_docker
 
 Colenda universe
 * Purpose: Our customized Samvera/Fedora repository with preservation features for digital assets and a basic front-end
 * Technical contact: Carla Galarza
 * Stakeholder contact: Digital Penn team
 * Status: in production with active development
-* Components: bulwark, colenda_config, phalt, openn_up, guardian, guardian_manifest, splitter, colenda_cantaloupe, colenda_backup_scripts, bulwark_solr, fcrepo_dev
+* Components: bulwark, colenda_config, phalt, openn_up, guardian, guardian_manifest, splitter, colenda_cantaloupe, colenda_backup_scripts, bulwark_solr, fcrepo_dev, passenger_docker
 
 Alma universe
 * Purpose: Our library management system, which is hosted in the cloud, however, we run software to support various ancillary processes
@@ -31,6 +31,7 @@ MetriDoc
 * Technical contact: John Kiser/Neomind Labs
 * Stakeholder contact: Joe Zucca/Andy Sarno
 * Status: in production, intermittent development as needed
+* Components: docker_jenkins_docker_client
 
 OPenn
 * Purpose: Platform that allows direct and programmatic access to highest quality, public domain digitizations
@@ -93,15 +94,53 @@ Metadata utilities:
 * ezid_manager
 
 Devops utilities:
-* ots_service:
-* docker_jenkins_docker_client: [is this active?]
-* aws_utils:
-* docker_ansible:
-* stronghold:
-* icemelt:
-* passenger_docker:
+ots_service:
+* Purpose: Gem for creating user accounts in Rails applications, transferring secrets using OneTimeSecret 
+* Technical contact:
+* Status:
+
+docker_jenkins_docker_client:
+* Purpose: Dockerized Jenkins application with Docker client installed
+* Technical contact: Andrew Kimball
+* Status: in production
+
+aws_utils:
+* Purpose: This is a collection of scripts for working with AWS.
+* Technical contact: Andrew Kimball
+* Status: unknown, presumed used as needed
+
+docker_ansible:
+* Purpose: Docker image for running Ansible commands and playbooks; primarily used for running projects locally.
+* Technical contact: Andrew Kimball
+* Status: in production
+
+stronghold:
+* Purpose: The stronghold gem provides a simple workflow for interfacing with Glacier through fog-aws
+* Technical contact:
+* Status: in production (guardian)
+
+icemelt:
+* Purpose: Sinatra application that mimics the AWS Glacier API 
+* Technical contact:
+* Status: used for testing in stronghold
+
+passenger_docker:
+* Purpose: Fork of phusion/passenger-docker builds a docker image with Ruby installed using rbenv instead of rvm
+* Technical contact: Andrew Kimball
+* Status: in production (Bulwark and Discovery)
 
 Other utilities:
-* image_format_converter: ?
-* solr_compressed_string_dv: Michael Gibney
-* hathi_process: Jie Li?
+image_format_converter:
+* Purpose: Script to convert images of a specified format in a specified location into another specified format, in a secondary specified location
+* Technical contact: Jie Li/Andrew Kimball
+* Status: in production/used as needed
+
+solr_compressed_string_dv:
+* Purpose:
+* Technical contact: Michael Gibney
+* Status:
+
+hathi_process:
+* Purpose: Scripts to orchestrate HathiTrust content package generator and delivery.
+* Technical contact: Jie Li/Andrew Kimball
+* Status: in production/used as needed
